@@ -1,0 +1,7 @@
+[
+  {"id": 1, "title": "Login button does not respond", "priority": "high", "status": "open"},
+  {"id": 2, "title": "Typo on the settings page", "priority": "low", "status": "closed"},
+  {"id": 3, "title": "Search results load slowly", "priority": "medium", "status": "in_progress"},
+  {"id": 4, "title": "Login page layout breaks on mobile", "priority": "medium", "status": "open"},
+  {"id": 5, "title": "App crashes when exporting a report", "priority": "high", "status": "open"}
+]
