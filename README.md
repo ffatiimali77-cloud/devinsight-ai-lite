@@ -39,6 +39,6 @@ only three priorities. It needs O(n) extra space for the new list.
 - [Software Requirements Specification](docs/week02/SRS.md)
 - [User stories, backlog and requirement mapping](docs/week02/backlog.md)
 - [Use-case, ERD and architecture diagrams](docs/week02/diagrams.md)
-- [Project board](PROJECT_LINK)
+- [Project board](https://github.com/users/ffatiimali77-cloud/projects/4)
 
 Week 02 contains design documents only; there is nothing new to run.
