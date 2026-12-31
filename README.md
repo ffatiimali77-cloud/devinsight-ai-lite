@@ -1,8 +1,8 @@
 # DevInsight AI Lite - Week 01: Python Issue-Processing Utility
 
 **Student:** Fatima Ali
-**GitHub username:** YOUR_USERNAME
-**This week's work:** REPOSITORY_LINK
+**GitHub username:** ffatiimali77-cloud
+**This week's work:** https://github.com/ffatiimali77-cloud/devinsight-ai-lite
 
 ## Setup
 Requires Python 3.8+. No external packages.
@@ -35,3 +35,10 @@ Sample output is in `docs/sample_output.txt`.
 `sort_by_priority` uses Python's `sorted` (Timsort), which takes O(n log n) time
 in the worst case for n issues. Building each sort key is O(1) because there are
 only three priorities. It needs O(n) extra space for the new list.
+## Week 02: Requirements and Design
+- [Software Requirements Specification](docs/week02/SRS.md)
+- [User stories, backlog and requirement mapping](docs/week02/backlog.md)
+- [Use-case, ERD and architecture diagrams](docs/week02/diagrams.md)
+- [Project board](PROJECT_LINK)
+
+Week 02 contains design documents only; there is nothing new to run.
