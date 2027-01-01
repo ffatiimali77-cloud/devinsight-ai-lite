@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+{% set next = {"open": "in_progress", "in_progress": "closed", "closed": "open"}[issue.status] %}
+<div class="card"><div class="card-body">
+  <h1 class="h4">#{{ issue.id }} {{ issue.title }}</h1>
+  <p>Status: <strong>{{ issue.status }}</strong> | Priority: <strong>{{ issue.priority }}</strong></p>
+  <p style="white-space: pre-wrap">{{ issue.description or "No description." }}</p>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-success" data-status="{{ next }}" data-id="{{ issue.id }}">Move to {{ next }}</button>
+    <a class="btn btn-primary" href="/edit/{{ issue.id }}">Edit</a>
+    <button class="btn btn-outline-danger" data-delete="{{ issue.id }}">Delete</button>
+    <a class="btn btn-link" href="/">Back</a>
+  </div>
+</div></div>
+{% endblock %}

@@ -1,14 +1,17 @@
 """Issue-management API. Run: uvicorn backend.main:app --reload"""
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .database import Base, SessionLocal, engine, get_db
 from .models import Issue, User
+from .web import router as web_router
 from .schemas import IssueCreate, IssueOut, IssueUpdate, Priority, Status
 
 ALLOWED_CHANGES = {"open": "in_progress", "in_progress": "closed", "closed": "open"}
@@ -26,6 +29,8 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="DevInsight AI Lite API", lifespan=lifespan)
+app.include_router(web_router)
+app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 
 @app.exception_handler(SQLAlchemyError)

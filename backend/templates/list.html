@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">Issues</h1>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search title" aria-label="Search title"></div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" name="status" aria-label="Status">
+      <option value="">All statuses</option>
+      {% for v in ["open", "in_progress", "closed"] %}<option {% if v == status %}selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-6 col-md-2">
+    <select class="form-select" name="priority" aria-label="Priority">
+      <option value="">All priorities</option>
+      {% for v in ["low", "medium", "high"] %}<option {% if v == priority %}selected{% endif %}>{{ v }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-12 col-md-2"><button class="btn btn-dark w-100">Filter</button></div>
+</form>
+<div class="list-group">
+  {% for i in issues %}
+  <a class="list-group-item list-group-item-action d-flex flex-wrap justify-content-between gap-2" href="/view/{{ i.id }}">
+    <span>#{{ i.id }} {{ i.title }}</span>
+    <span><span class="badge text-bg-secondary">{{ i.status }}</span> <span class="badge text-bg-info">{{ i.priority }}</span></span>
+  </a>
+  {% else %}
+  <div class="list-group-item">No issues found.</div>
+  {% endfor %}
+</div>
+{% endblock %}

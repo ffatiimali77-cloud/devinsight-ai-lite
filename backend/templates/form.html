@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">{{ "Edit issue" if issue else "New issue" }}</h1>
+<form id="issue-form" data-id="{{ issue.id if issue else '' }}">
+  <label class="form-label" for="title">Title</label>
+  <input class="form-control mb-3" id="title" name="title" required maxlength="120" value="{{ issue.title if issue else '' }}">
+  <label class="form-label" for="description">Description</label>
+  <textarea class="form-control mb-3" id="description" name="description" rows="4" maxlength="2000">{{ issue.description if issue else '' }}</textarea>
+  <label class="form-label" for="priority">Priority</label>
+  <select class="form-select mb-3" id="priority" name="priority">
+    {% for v in ["low", "medium", "high"] %}<option {% if v == (issue.priority if issue else "medium") %}selected{% endif %}>{{ v }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-primary">Save</button>
+  <a class="btn btn-link" href="/">Cancel</a>
+</form>
+{% endblock %}

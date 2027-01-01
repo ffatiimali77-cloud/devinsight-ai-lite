@@ -54,3 +54,16 @@ Then open http://127.0.0.1:8000/docs
 
 - [Backend source](backend/)
 - [API documentation, setup and sample responses](docs/week03/api.md)
+
+## Week 04: Full-Stack Web Application
+```
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
+Open http://127.0.0.1:8000 (Bootstrap loads from a CDN, so internet is needed for styling).
+
+Pages: issue list with search and filters, create, details, edit, status change and delete.
+Sign-in is not implemented yet, so run it locally only.
+
+- [Templates](backend/templates/) and [script](backend/static/app.js)
+- [Screenshots](docs/week04/screenshots/)

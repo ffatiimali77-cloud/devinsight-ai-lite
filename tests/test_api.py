@@ -22,3 +22,13 @@ def test_crud_and_errors():
         assert client.patch(url, json={"status": "in_progress"}).status_code == 200
         assert client.delete(url).status_code == 204
         assert client.get(url).status_code == 404
+
+
+def test_pages():
+    with TestClient(app) as client:
+        issue = client.post("/issues", json={"title": "<b>Page test</b>"}).json()
+        for url in ["/", "/new", f"/view/{issue['id']}", f"/edit/{issue['id']}", "/static/app.js"]:
+            assert client.get(url).status_code == 200
+        assert "<b>Page test" not in client.get("/").text
+        assert "No issues found" in client.get("/?q=nothing-here").text
+        assert client.get("/view/999999").status_code == 404
