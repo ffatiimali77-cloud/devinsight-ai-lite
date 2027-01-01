@@ -42,3 +42,15 @@ only three priorities. It needs O(n) extra space for the new list.
 - [Project board](https://github.com/users/ffatiimali77-cloud/projects/4)
 
 Week 02 contains design documents only; there is nothing new to run.
+
+## Week 03: Backend and Database
+FastAPI + SQLAlchemy + SQLite backend. Python 3.10+.
+
+```
+pip install -r requirements.txt
+uvicorn backend.main:app --reload
+```
+Then open http://127.0.0.1:8000/docs
+
+- [Backend source](backend/)
+- [API documentation, setup and sample responses](docs/week03/api.md)
